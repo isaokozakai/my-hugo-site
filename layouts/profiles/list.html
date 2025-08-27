@@ -1,0 +1,236 @@
+{{ define "main" }}
+<article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy mid-gray">
+  <header class="fn fl-l w-50-l pr4-l">
+    <h1 class="f2 lh-title fw9 mb3 mt0 pt3 bt bw2">
+      {{ .Title | default "User Profiles" }}
+    </h1>
+    {{ if .Content }}
+      <div class="f5 f4-ns lh-copy measure mb4">
+        {{ .Content }}
+      </div>
+    {{ end }}
+  </header>
+  
+  <div class="profiles-grid">
+    {{ range .Pages }}
+      <div class="profile-card">
+        <a href="{{ .Permalink }}" class="profile-link">
+          <div class="profile-card-header">
+            {{ if .Params.profile_image }}
+              <img src="{{ .Params.profile_image }}" alt="{{ .Params.name }}" class="profile-card-image">
+            {{ else }}
+              <div class="profile-card-placeholder">
+                <span class="profile-card-initials">{{ substr .Params.name 0 1 }}{{ if gt (len (split .Params.name " ")) 1 }}{{ substr (index (split .Params.name " ") 1) 0 1 }}{{ end }}</span>
+              </div>
+            {{ end }}
+          </div>
+          
+          <div class="profile-card-content">
+            <h3 class="profile-card-name">{{ .Params.name | default .Title }}</h3>
+            {{ if .Params.school }}
+              <div class="profile-card-school">{{ .Params.school }}</div>
+            {{ end }}
+            {{ if .Params.major }}
+              <div class="profile-card-major">{{ .Params.major }}</div>
+            {{ end }}
+            
+            <div class="profile-card-stats">
+              <div class="stat-mini">
+                <span class="stat-mini-number">{{ .Params.messages_count }}</span>
+                <span class="stat-mini-label">Messages</span>
+              </div>
+              <div class="stat-mini">
+                <span class="stat-mini-number">{{ add .Params.dm_chats .Params.group_chats }}</span>
+                <span class="stat-mini-label">Chats</span>
+              </div>
+            </div>
+            
+            <!-- Top skills preview -->
+            {{ if .Params.skills }}
+              {{ $sortedSkills := slice }}
+              {{ range $skill, $value := .Params.skills }}
+                {{ $sortedSkills = $sortedSkills | append (dict "name" $skill "value" $value) }}
+              {{ end }}
+              {{ $topSkills := first 2 (sort $sortedSkills ".value" "desc") }}
+              <div class="top-skills">
+                {{ range $topSkills }}
+                  <span class="skill-tag">{{ humanize .name }}</span>
+                {{ end }}
+              </div>
+            {{ end }}
+          </div>
+        </a>
+      </div>
+    {{ end }}
+  </div>
+</article>
+
+<style>
+.profiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.profile-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.profile-card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 25px;
+  text-align: center;
+}
+
+.profile-card-image, .profile-card-placeholder {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.3);
+  margin: 0 auto;
+}
+
+.profile-card-placeholder {
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.profile-card-content {
+  padding: 20px;
+}
+
+.profile-card-name {
+  font-size: 1.4em;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #2c3e50;
+}
+
+.profile-card-school {
+  color: #3498db;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.profile-card-major {
+  color: #7f8c8d;
+  font-style: italic;
+  margin-bottom: 15px;
+}
+
+.profile-card-stats {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.stat-mini {
+  text-align: center;
+}
+
+.stat-mini-number {
+  display: block;
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #e74c3c;
+}
+
+.stat-mini-label {
+  font-size: 0.9em;
+  color: #7f8c8d;
+  font-weight: 500;
+}
+
+.top-skills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skill-tag {
+  background: #ecf0f1;
+  color: #2c3e50;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .profiles-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .profile-card-header {
+    padding: 20px;
+  }
+  
+  .profile-card-image, .profile-card-placeholder {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .profile-card-placeholder {
+    font-size: 28px;
+  }
+  
+  .profile-card-content {
+    padding: 15px;
+  }
+  
+  .profile-card-name {
+    font-size: 1.2em;
+  }
+  
+  .profile-card-stats {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profiles-grid {
+    gap: 15px;
+  }
+  
+  .profile-card-header {
+    padding: 15px;
+  }
+  
+  .profile-card-image, .profile-card-placeholder {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .profile-card-placeholder {
+    font-size: 24px;
+  }
+  
+  .stat-mini-number {
+    font-size: 1.3em;
+  }
+}
+</style>
+{{ end }}

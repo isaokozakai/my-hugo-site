@@ -1,0 +1,354 @@
+{{ define "main" }}
+<article class="cf ph3 ph5-l pv3 pv4-l f4 tc-l center measure-wide lh-copy mid-gray">
+  
+  <div class="profile-container">
+    <div class="profile-header">
+      <div class="profile-image-container">
+        {{ if .Params.profile_image }}
+          <img src="{{ .Params.profile_image }}" alt="{{ .Params.name }}" class="profile-image">
+        {{ else }}
+          <div class="profile-image-placeholder">
+            <span class="profile-initials">{{ substr .Params.name 0 1 }}{{ if gt (len (split .Params.name " ")) 1 }}{{ substr (index (split .Params.name " ") 1) 0 1 }}{{ end }}</span>
+          </div>
+        {{ end }}
+      </div>
+      
+      <div class="profile-info">
+        <h1 class="profile-name">{{ .Params.name | default .Title }}</h1>
+        <div class="profile-education">
+          {{ if .Params.school }}<div class="school">{{ .Params.school }}</div>{{ end }}
+          {{ if .Params.major }}<div class="major">{{ .Params.major }}</div>{{ end }}
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-stats">
+      <h2>Activity Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-number">{{ .Params.messages_count }}</span>
+          <span class="stat-label">Messages</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ .Params.dm_chats }}</span>
+          <span class="stat-label">DM Chats</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ .Params.group_chats }}</span>
+          <span class="stat-label">Group Chats</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <h2>Skills & Rankings</h2>
+      <div class="skills-grid">
+        {{ range $skill, $value := .Params.skills }}
+        <div class="skill-item">
+          <div class="skill-header">
+            <span class="skill-name">{{ humanize $skill }}</span>
+            <span class="skill-score">{{ $value }}/100</span>
+          </div>
+          <div class="skill-bar">
+            <div class="skill-progress" style="width: {{ $value }}%"></div>
+          </div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    {{ if .Content }}
+    <div class="profile-content">
+      <h2>About</h2>
+      <div class="content">
+        {{ .Content }}
+      </div>
+    </div>
+    {{ end }}
+
+  </div>
+</article>
+
+<style>
+.profile-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.profile-image-container {
+  margin-bottom: 20px;
+}
+
+.profile-image, .profile-image-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.2);
+  object-fit: cover;
+}
+
+.profile-image-placeholder {
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: bold;
+  color: white;
+}
+
+.profile-name {
+  font-size: 2.5em;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.profile-education {
+  font-size: 1.2em;
+  opacity: 0.9;
+}
+
+.school {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.major {
+  font-style: italic;
+}
+
+.activity-stats, .skills-section, .profile-content {
+  margin-bottom: 40px;
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+}
+
+.activity-stats h2, .skills-section h2, .profile-content h2 {
+  color: #2c3e50;
+  margin-bottom: 25px;
+  text-align: center;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 25px 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-2px);
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5em;
+  font-weight: 800;
+  color: #3498db;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-size: 1.1em;
+  color: #666;
+  font-weight: 600;
+}
+
+.skills-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.skill-item {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.skill-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.skill-name {
+  font-weight: 700;
+  color: #2c3e50;
+  font-size: 1.1em;
+}
+
+.skill-score {
+  font-weight: 600;
+  color: #7f8c8d;
+}
+
+.skill-bar {
+  height: 12px;
+  background: #ecf0f1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 6px;
+  transition: width 0.8s ease;
+}
+
+.profile-content .content {
+  font-size: 1.1em;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 15px;
+  }
+  
+  .profile-header {
+    padding: 25px 15px;
+    margin-bottom: 30px;
+  }
+  
+  .profile-image, .profile-image-placeholder {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .profile-image-placeholder {
+    font-size: 36px;
+  }
+  
+  .profile-name {
+    font-size: 2em;
+  }
+  
+  .profile-education {
+    font-size: 1.1em;
+  }
+  
+  .activity-stats, .skills-section, .profile-content {
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+  
+  .activity-stats h2, .skills-section h2, .profile-content h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .stat-item {
+    padding: 20px 15px;
+  }
+  
+  .stat-number {
+    font-size: 2em;
+  }
+  
+  .skill-item {
+    padding: 15px;
+  }
+  
+  .skill-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-container {
+    padding: 10px;
+  }
+  
+  .profile-header {
+    padding: 20px 10px;
+  }
+  
+  .profile-image, .profile-image-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .profile-image-placeholder {
+    font-size: 28px;
+  }
+  
+  .profile-name {
+    font-size: 1.8em;
+  }
+  
+  .activity-stats, .skills-section, .profile-content {
+    padding: 15px;
+  }
+  
+  .stat-number {
+    font-size: 1.8em;
+  }
+  
+  .stat-label {
+    font-size: 1em;
+  }
+}
+
+/* Desktop enhancements */
+@media (min-width: 769px) {
+  .profile-header {
+    flex-direction: row;
+    text-align: left;
+    padding: 40px;
+  }
+  
+  .profile-image-container {
+    margin-right: 40px;
+    margin-bottom: 0;
+  }
+  
+  .profile-image, .profile-image-placeholder {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .profile-image-placeholder {
+    font-size: 56px;
+  }
+}
+</style>
+{{ end }}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>My New Hugo Site</title>
+    <link>http://localhost:1313/</link>
+    <description>Recent content on My New Hugo Site</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 01 Feb 2024 09:15:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Alex Kim</title>
+      <link>http://localhost:1313/profiles/alex-kim/</link>
+      <pubDate>Thu, 01 Feb 2024 09:15:00 +0000</pubDate>
+      <guid>http://localhost:1313/profiles/alex-kim/</guid>
+      <description>&lt;p&gt;Alex is a natural leader and business administration student at UC Berkeley. Known for their exceptional leadership skills and expressive communication style, Alex has successfully managed multiple group projects and is highly regarded by classmates for their strategic thinking and motivational abilities.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Sarah Wilson</title>
+      <link>http://localhost:1313/profiles/sarah-wilson/</link>
+      <pubDate>Sat, 20 Jan 2024 14:30:00 +0000</pubDate>
+      <guid>http://localhost:1313/profiles/sarah-wilson/</guid>
+      <description>&lt;p&gt;Sarah is a highly collaborative data science student at MIT known for her exceptional teamwork skills and positive energy. She frequently leads study sessions and is praised for her ability to explain complex concepts clearly to her peers.&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>John Doe</title>
+      <link>http://localhost:1313/profiles/john-doe/</link>
+      <pubDate>Mon, 15 Jan 2024 10:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/profiles/john-doe/</guid>
+      <description>&lt;p&gt;John is an enthusiastic computer science student at Stanford University with a passion for collaborative projects and team leadership. He actively participates in various study groups and has been recognized for his positive attitude and strong communication skills in group settings.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
